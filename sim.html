@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Simulador EII - Niveles de TREC</title>
+<style>
+  body { font-family: sans-serif; padding: 20px; background: #f4f7f6; }
+  .panel { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+  .bar-container { width: 100%; background: #ddd; height: 25px; border-radius: 5px; margin-top: 10px; overflow: hidden;}
+  .bar { height: 100%; width: 100%; background: #4CAF50; transition: width 0.3s; }
+  .danger { background: #f44336; }
+</style>
+</head>
+<body>
+  <div class="panel">
+    <h3>Tamizaje Neonatal: Función RAG1/RAG2</h3>
+    <label for="ragSlider">Eficiencia de Recombinación V(D)J (%): <span id="ragValue">100</span>%</label>
+    <input type="range" id="ragSlider" min="0" max="100" value="100" style="width: 100%;">
+    
+    <h4>Niveles de TRECs en Sangre Periférica</h4>
+    <div class="bar-container"><div id="trecBar" class="bar"></div></div>
+    
+    <h4>Conteo de Linfocitos T Vírgenes</h4>
+    <div class="bar-container"><div id="tcellBar" class="bar"></div></div>
+    
+    <h4 id="diagnostico">Estado: Inmunocompetente</h4>
+  </div>
+
+  <script>
+    const slider = document.getElementById('ragSlider');
+    const trecBar = document.getElementById('trecBar');
+    const tcellBar = document.getElementById('tcellBar');
+    const diag = document.getElementById('diagnostico');
+    const ragVal = document.getElementById('ragValue');
+
+    slider.addEventListener('input', (e) => {
+      let val = e.target.value;
+      ragVal.innerText = val;
+      trecBar.style.width = val + '%';
+      tcellBar.style.width = val + '%';
+      
+      if(val > 70) {
+        trecBar.className = 'bar'; tcellBar.className = 'bar';
+        diag.innerText = "Estado: Inmunocompetente (Normal)";
+      } else if (val > 30) {
+        trecBar.className = 'bar'; tcellBar.className = 'bar';
+        trecBar.style.background = '#ff9800'; tcellBar.style.background = '#ff9800';
+        diag.innerText = "Estado: Linfopenia de Células T (Leaky SCID)";
+      } else {
+        trecBar.className = 'bar danger'; tcellBar.className = 'bar danger';
+        diag.innerText = "Estado: Inmunodeficiencia Combinada Grave (SCID) - Alarma";
+      }
+    });
+  </script>
+</body>
+</html>

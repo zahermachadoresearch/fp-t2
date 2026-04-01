@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Inmunoedición del Cáncer</title>
+<style>
+  body { font-family: sans-serif; padding: 20px; }
+  .slider-group { margin-bottom: 20px; }
+  .arena { height: 200px; width: 100%; border: 2px solid #ccc; position: relative; background: #fafafa; overflow: hidden; margin-top: 20px; }
+  .tumor-mass { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); background: #d32f2f; transition: all 0.3s; border-radius: 50% 50% 0 0; }
+</style>
+</head>
+<body>
+  <h2>Las 3 Fases de la Inmunoedición</h2>
+  <div class="slider-group">
+    <label>Presión Inmune (Linfocitos T CD8+, NK, IFN-γ): <span id="immVal">80</span></label><br>
+    <input type="range" id="immSlider" min="0" max="100" value="80" style="width: 300px;">
+  </div>
+  <div class="slider-group">
+    <label>Mecanismos de Evasión (PD-L1, Tregs, Mutaciones): <span id="evVal">20</span></label><br>
+    <input type="range" id="evSlider" min="0" max="100" value="20" style="width: 300px;">
+  </div>
+
+  <h3 id="phaseTitle">Fase Actual: Eliminación</h3>
+  <p id="phaseDesc">El sistema inmune detecta y destruye eficientemente las células transformadas.</p>
+  
+  <div class="arena"><div id="tumor" class="tumor-mass" style="width: 10%; height: 10%;"></div></div>
+
+  <script>
+    const immS = document.getElementById('immSlider');
+    const evS = document.getElementById('evSlider');
+    const tumor = document.getElementById('tumor');
+    const title = document.getElementById('phaseTitle');
+    const desc = document.getElementById('phaseDesc');
+
+    function updateModel() {
+      let imm = parseInt(immS.value);
+      let ev = parseInt(evS.value);
+      document.getElementById('immVal').innerText = imm;
+      document.getElementById('evVal').innerText = ev;
+      
+      let balance = ev - imm; // Range: -100 to 100
+      
+      if (balance < -20) {
+        title.innerText = "Fase 1: Eliminación";
+        desc.innerText = "Protección efectiva. Células NK y CD8+ eliminan neoantígenos. Tumor erradicado o invisible clínicamente.";
+        tumor.style.width = "5%"; tumor.style.height = "5%"; tumor.style.background = "#4caf50";
+      } else if (balance >= -20 && balance <= 20) {
+        title.innerText = "Fase 2: Equilibrio";
+        desc.innerText = "Latencia funcional (Selección Darwiniana). El tumor no crece pero no muere. Las células menos inmunogénicas sobreviven.";
+        tumor.style.width = "40%"; tumor.style.height = "40%"; tumor.style.background = "#ff9800";
+      } else {
+        title.innerText = "Fase 3: Escape";
+        desc.innerText = "Falla del sistema. El microambiente tumoral recluta Tregs y expresa PD-L1. Crecimiento progresivo y metástasis.";
+        tumor.style.width = "100%"; tumor.style.height = "100%"; tumor.style.background = "#d32f2f";
+      }
+    }
+
+    immS.addEventListener('input', updateModel);
+    evS.addEventListener('input', updateModel);
+  </script>
+</body>
+</html>

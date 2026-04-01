@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhysioPrepa | Simuladores de Inmunopatología</title>
+    <style>
+        :root {
+            --primary: #0d47a1;
+            --secondary: #00838f;
+            --accent: #00bcd4;
+            --bg: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-main: #333333;
+            --text-muted: #666666;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            border-top: 4px solid var(--accent);
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.1);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            text-align: center;
+            padding: 1.5rem 1rem 0.5rem;
+            background: linear-gradient(to bottom, rgba(0, 188, 212, 0.1), transparent);
+        }
+
+        .card-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .card-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .btn-launch {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            text-align: center;
+            padding: 0.75rem;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background-color 0.2s;
+            width: 100%;
+            border: none;
+            cursor: pointer;
+        }
+
+        .card:hover .btn-launch {
+            background-color: var(--primary);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Ecosistema Virtual de Inmunopatología</h1>
+        <p>Laboratorio interactivo para la visualización dinámica de mecanismos fisiopatológicos y respuesta inmune.</p>
+    </header>
+
+    <div class="container">
+        <div class="grid">
+            
+            <a href="sim.html" class="card">
+                <div class="card-icon">🧬</div>
+                <div class="card-content">
+                    <h2 class="card-title">Tamizaje de EII (SCID)</h2>
+                    <p class="card-desc">Simulador de la función de las enzimas RAG1/RAG2, recombinación V(D)J y su impacto en los niveles de TRECs para el diagnóstico de Inmunodeficiencia Combinada Grave.</p>
+                    <div class="btn-launch">Iniciar Simulador</div>
+                </div>
+            </a>
+
+            <a href="sim2.html" class="card">
+                <div class="card-icon">🦠</div>
+                <div class="card-content">
+                    <h2 class="card-title">Cascada de Alergia Tipo I</h2>
+                    <p class="card-desc">Modelo interactivo de la enfermedad mediada por IgE. Analiza la fase de sensibilización y la degranulación mastocitaria tras la re-exposición al alérgeno.</p>
+                    <div class="btn-launch">Iniciar Simulador</div>
+                </div>
+            </a>
+
+            <a href="sim3.html" class="card">
+                <div class="card-icon">💊</div>
+                <div class="card-content">
+                    <h2 class="card-title">Hipersensibilidad a Fármacos</h2>
+                    <p class="card-desc">Contraste visual entre las vías de reconocimiento de fármacos por el sistema inmune: el modelo clásico de Hapteno/Prohapteno vs la interacción directa (Concepto p-i).</p>
+                    <div class="btn-launch">Iniciar Simulador</div>
+                </div>
+            </a>
+
+            <a href="sim4.html" class="card">
+                <div class="card-icon">🛡️</div>
+                <div class="card-content">
+                    <h2 class="card-title">Inmunoedición del Cáncer</h2>
+                    <p class="card-desc">Motor dinámico de las 3 "E" (Eliminación, Equilibrio, Escape). Observa cómo la inestabilidad genética y la presión inmunológica definen el crecimiento tumoral.</p>
+                    <div class="btn-launch">Iniciar Simulador</div>
+                </div>
+            </a>
+
+            <a href="sim5.html" class="card">
+                <div class="card-icon">⚖️</div>
+                <div class="card-content">
+                    <h2 class="card-title">Tolerancia Inmune Central</h2>
+                    <p class="card-desc">Recreación de la selección tímica. Ajusta la fuerza de afinidad del TCR por el MHC/Autoantígeno para determinar la supervivencia, apoptosis o diferenciación a Treg.</p>
+                    <div class="btn-launch">Iniciar Simulador</div>
+                </div>
+            </a>
+
+            <a href="sim6.html" class="card">
+                <div class="card-icon">📈</div>
+                <div class="card-content">
+                    <h2 class="card-title">Dinámica y Patogenia del VIH</h2>
+                    <p class="card-desc">Evolución de la carga viral logarítmica y el recuento de linfocitos T CD4+ a través del tiempo, desde el síndrome retroviral agudo hasta la fase de SIDA.</p>
+                    <div class="btn-launch">Iniciar Simulador</div>
+                </div>
+            </a>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 PhysioPrepa | Desarrollo de Software Educativo Médico</p>
+    </footer>
+
+</body>
+</html>

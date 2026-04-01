@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mecanismos de Hipersensibilidad a Fármacos</title>
+<style>
+  body { font-family: sans-serif; background: #eef2f3; padding: 20px; }
+  .sim-box { display: flex; justify-content: space-around; margin-top: 20px; }
+  .node { padding: 20px; border-radius: 8px; color: white; font-weight: bold; text-align: center; width: 30%; }
+  .apc { background: #ff9800; }
+  .tcell { background: #00bcd4; }
+  .drug { background: #e91e63; margin-top: 10px; font-size: 0.8em; padding: 5px; border-radius: 4px; }
+  .path { flex-grow: 1; text-align: center; padding-top: 30px; font-weight: bold; color: #333; }
+</style>
+</head>
+<body>
+  <h2>Interacción Fármaco-Receptor Inmunitario</h2>
+  <select id="mechSelect" style="padding: 10px; font-size: 16px;">
+    <option value="hapten">Concepto de Hapteno (Ej. Penicilina)</option>
+    <option value="pi">Concepto p-i (Ej. Carbamazepina)</option>
+  </select>
+
+  <div class="sim-box">
+    <div class="node apc">CPA (MHC)<div id="drugApc" class="drug" style="display:block;">Fármaco (Enlace Covalente)</div></div>
+    <div class="path" id="interactionType"><-- Presentación de Péptido Modificado --></div>
+    <div class="node tcell">Célula T (TCR)<div id="drugTcr" class="drug" style="display:none;">Fármaco (Enlace No Covalente)</div></div>
+  </div>
+
+  <div id="description" style="margin-top: 30px; padding: 15px; background: white; border-left: 5px solid #2196F3;">
+    <b>Hapteno:</b> El fármaco reactivo se une covalentemente a proteínas endógenas. Requiere procesamiento intracelular por la CPA.
+  </div>
+
+  <script>
+    const select = document.getElementById('mechSelect');
+    const drugApc = document.getElementById('drugApc');
+    const drugTcr = document.getElementById('drugTcr');
+    const interText = document.getElementById('interactionType');
+    const desc = document.getElementById('description');
+
+    select.addEventListener('change', (e) => {
+      if(e.target.value === 'hapten') {
+        drugApc.style.display = 'block'; drugTcr.style.display = 'none';
+        interText.innerText = "<-- Presentación de Péptido Modificado -->";
+        desc.innerHTML = "<b>Hapteno:</b> El fármaco reactivo se une covalentemente a proteínas endógenas. Requiere procesamiento intracelular por la CPA.";
+      } else {
+        drugApc.style.display = 'none'; drugTcr.style.display = 'block';
+        interText.innerText = "<-- Unión Farmacológica Directa -->";
+        desc.innerHTML = "<b>Concepto p-i:</b> El fármaco interactúa directa y reversiblemente (no covalente) con el TCR o HLA. No requiere procesamiento por la CPA. Produce activación inmediata de células T.";
+      }
+    });
+  </script>
+</body>
+</html>

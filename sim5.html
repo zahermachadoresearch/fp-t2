@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Tolerancia Central - Selección Tímica</title>
+<style>
+  body { font-family: sans-serif; padding: 20px; background: #eaeaea; }
+  .thymus { background: white; border: 2px dashed #999; padding: 20px; text-align: center; border-radius: 10px; }
+  .thymocyte { display: inline-block; padding: 20px; border-radius: 50%; color: white; font-weight: bold; transition: 0.4s; background: #607d8b; }
+</style>
+</head>
+<body>
+  <h2>Selección de Linfocitos T en el Timo</h2>
+  <label>Fuerza de Afinidad TCR por Autoantígeno-MHC: <span id="affVal">Baja</span></label><br>
+  <input type="range" id="affinity" min="0" max="100" value="10" style="width: 100%;">
+  
+  <div class="thymus" style="margin-top: 20px;">
+    <div id="cell" class="thymocyte">Timocito Doble Positivo</div>
+    <h3 id="result">Muerte por abandono (Falla Selección Positiva)</h3>
+    <p id="mechanism">Afinidad demasiado baja. El timocito no reconoce el MHC propio y muere por apoptosis.</p>
+  </div>
+
+  <script>
+    const slider = document.getElementById('affinity');
+    const cell = document.getElementById('cell');
+    const result = document.getElementById('result');
+    const mech = document.getElementById('mechanism');
+    const affVal = document.getElementById('affVal');
+
+    slider.addEventListener('input', (e) => {
+      let val = e.target.value;
+      if (val < 30) {
+        affVal.innerText = "Muy Baja";
+        cell.style.background = "#9e9e9e"; cell.style.transform = "scale(0.8)";
+        result.innerText = "Muerte por Abandono";
+        mech.innerText = "No reconoce el MHC propio. Falla la selección positiva.";
+      } else if (val >= 30 && val <= 70) {
+        affVal.innerText = "Moderada";
+        cell.style.background = "#4caf50"; cell.style.transform = "scale(1.2)";
+        result.innerText = "Selección Positiva Exitosa";
+        mech.innerText = "Reconoce el MHC pero no reacciona fuertemente contra el autoantígeno. Migra a la periferia como célula T madura.";
+      } else {
+        affVal.innerText = "Muy Alta";
+        cell.style.background = "#f44336"; cell.style.transform = "scale(0.5)";
+        result.innerText = "Selección Negativa (Deleción Clonal)";
+        mech.innerText = "Afinidad letal contra lo propio. Apoptosis inducida por células epiteliales medulares (AIRE+) para evitar autoinmunidad.";
+      }
+    });
+  </script>
+</body>
+</html>

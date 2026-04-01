@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Dinámica de la Infección por VIH</title>
+<style>
+  body { font-family: sans-serif; padding: 20px; }
+  .chart { display: flex; align-items: flex-end; height: 200px; border-bottom: 2px solid #000; border-left: 2px solid #000; padding: 10px; gap: 20px; }
+  .bar-col { display: flex; flex-direction: column; justify-content: flex-end; width: 100px; text-align: center; }
+  .cd4 { background: #2196F3; width: 100%; transition: height 0.3s; color: white; font-weight: bold;}
+  .viral { background: #f44336; width: 100%; transition: height 0.3s; color: white; font-weight: bold;}
+  .info { margin-top: 20px; padding: 15px; background: #e8eaf6; border-radius: 5px; }
+</style>
+</head>
+<body>
+  <h2>Historia Natural de la Infección por VIH (Sin TARV)</h2>
+  <label>Tiempo desde la infección: <span id="timeLabel">0</span> Semanas/Años</label><br>
+  <input type="range" id="timeSlider" min="0" max="100" value="0" style="width: 100%;">
+
+  <div class="chart">
+    <div class="bar-col" style="height: 100%;">
+      <div id="cd4Bar" class="cd4" style="height: 90%;">1000</div>
+      <span>CD4 (cel/µL)</span>
+    </div>
+    <div class="bar-col" style="height: 100%;">
+      <div id="vBar" class="viral" style="height: 5%;">Baja</div>
+      <span>Viremia</span>
+    </div>
+  </div>
+
+  <div class="info">
+    <h3 id="stageTitle">Fase de Infección Inicial</h3>
+    <p id="stageDesc">Entrada del virus a través de mucosas y células dendríticas. Replicación inicial.</p>
+  </div>
+
+  <script>
+    const slider = document.getElementById('timeSlider');
+    const cd4 = document.getElementById('cd4Bar');
+    const viremia = document.getElementById('vBar');
+    const title = document.getElementById('stageTitle');
+    const desc = document.getElementById('stageDesc');
+    const timeLabel = document.getElementById('timeLabel');
+
+    slider.addEventListener('input', (e) => {
+      let t = e.target.value;
+      
+      if(t < 15) {
+        timeLabel.innerText = t + " Semanas";
+        cd4.style.height = (90 - (t*2)) + '%'; cd4.innerText = Math.floor(1000 - (t*20));
+        viremia.style.height = (10 + (t*5)) + '%'; viremia.innerText = "Alta";
+        title.innerText = "Infección Aguda (Síndrome Retroviral)";
+        desc.innerText = "Caída rápida de CD4 en GALT. Pico agudo de viremia (Diseminación al tejido linfoide).";
+      } else if (t >= 15 && t < 80) {
+        let years = Math.floor(t / 10);
+        timeLabel.innerText = years + " Años";
+        cd4.style.height = (60 - ((t-15)*0.5)) + '%'; cd4.innerText = Math.floor(600 - ((t-15)*6));
+        viremia.style.height = "30%"; viremia.innerText = "Setpoint";
+        title.innerText = "Latencia Clínica (Cronicidad)";
+        desc.innerText = "El sistema inmune (LTCD8 citotóxicos) controla parcialmente la replicación estableciendo un 'Setpoint viral'. Hay desgaste inmunológico progresivo.";
+      } else {
+        let years = Math.floor(t / 10);
+        timeLabel.innerText = years + " Años";
+        cd4.style.height = "10%"; cd4.innerText = "< 200";
+        viremia.style.height = "90%"; viremia.innerText = "Muy Alta";
+        title.innerText = "SIDA (Inmunodeficiencia Severa)";
+        desc.innerText = "El sistema colapsa. Surgen cepas CXCR4 (X4) más agresivas. Riesgo crítico de infecciones oportunistas y neoplasias.";
+      }
+    });
+  </script>
+</body>
+</html>
